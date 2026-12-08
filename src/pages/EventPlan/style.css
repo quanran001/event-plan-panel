@@ -1,0 +1,266 @@
+/* 活动方案面板样式 */
+
+.plan-page {
+  padding: 16px 24px 48px;
+  background: #f5f6f8;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 顶部固定提示 */
+.plan-notice {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-bottom: 16px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #fff4e6;
+  border: 1px solid #ffcf8b;
+  color: #8a5a00;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.plan-layout {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .plan-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 左侧表单 ---------- */
+.plan-form .t-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plan-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plan-field > label {
+  font-size: 13px;
+  color: #4b5563;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.plan-pending {
+  transform: scale(0.9);
+  transform-origin: left center;
+}
+
+.plan-missing {
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #fff4e6;
+  border: 1px solid #ffcf8b;
+  color: #8a5a00;
+  font-size: 12px;
+}
+
+/* ---------- 右侧预览 ---------- */
+.plan-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plan-hint {
+  color: #6b7280;
+  font-size: 13px;
+  margin: 0;
+}
+
+.plan-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #1f2937;
+}
+
+.plan-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #d1d5db;
+  border-top-color: #0052d9;
+  border-radius: 50%;
+  animation: plan-spin 0.8s linear infinite;
+}
+
+@keyframes plan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.plan-failure {
+  color: #d54941;
+  font-size: 14px;
+  margin: 0 0 12px;
+  line-height: 1.7;
+}
+
+/* 错误级横幅 */
+.plan-error-banner {
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #ffece9;
+  border: 1px solid #f9b3ab;
+  color: #a12a1f;
+  font-size: 13px;
+}
+
+/* 章节卡片 */
+.plan-section .t-card__body {
+  padding-top: 4px;
+}
+
+/* 检查器问题：error 红、warn 黄 */
+.plan-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.plan-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.plan-check--error {
+  background: #ffece9;
+  border-left: 3px solid #d54941;
+  color: #a12a1f;
+}
+
+.plan-check--warn {
+  background: #fff8e6;
+  border-left: 3px solid #e6a23c;
+  color: #8a5a00;
+}
+
+.plan-check-field {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  opacity: 0.85;
+}
+
+.plan-check-msg {
+  flex: 1;
+}
+
+.plan-check-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.plan-check-dot--error {
+  background: #d54941;
+}
+
+.plan-check-dot--warn {
+  background: #e6a23c;
+}
+
+/* 议程表 */
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.plan-table th,
+.plan-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eef0f3;
+  text-align: left;
+}
+
+.plan-table th {
+  background: #fafbfc;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+/* 列表 */
+.plan-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.plan-list li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #eef0f3;
+}
+
+.plan-list li:last-child {
+  border-bottom: none;
+}
+
+.plan-list-person,
+.plan-list-qty,
+.plan-list-impact {
+  color: #6b7280;
+  flex: none;
+}
+
+/* 宣传节奏时间轴 */
+.plan-timeline {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.plan-timeline li {
+  padding-left: 4px;
+}
+
+.plan-when {
+  font-weight: 600;
+  color: #0052d9;
+  margin-right: 8px;
+}
+
+.plan-channel {
+  color: #6b7280;
+  margin-right: 8px;
+}
+
+/* 底部操作 */
+.plan-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 8px 0 0;
+}
